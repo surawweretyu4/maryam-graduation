@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Maryam Graduation 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@200;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3eff5; /* خلفية ناعمة وحديثة */
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        /* حاوية العرض الذكية والراقية */
+        .app-viewport {
+            max-width: 440px;
+            margin: 0 auto;
+            background: #fffdfb; 
+            height: 100vh;
+            position: relative;
+            box-shadow: 0 50px 100px rgba(120, 110, 100, 0.15);
+            overflow: hidden;
+            perspective: 1500px;
+        }
+
+        /* تأثير نبضات القلب الطبي الحديث كنمط خلفية متكرر خفيف */
+        .bg-pattern {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'%3E%3Cpath d='M0 20 H30 L35 10 L40 30 L45 15 L50 22 L53 20 H100' fill='none' stroke='%23bfa181' stroke-width='0.5' opacity='0.15'/%3E%3C/svg%3E");
+            opacity: 0.8;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* -----------------------------------------
+           1. الواجهة السينمائية الأولى (ثيم طبي راقٍ)
+        -------------------------------------------- */
+        .intro-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fffdfb;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 20;
+            padding: 40px;
+            text-align: center;
+            transition: all 1s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        .steth-icon-intro {
+            width: 45px;
+            height: 45px;
+            fill: #bfa181;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .intro-cursive-name {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4rem;
+            color: #111111;
+            font-weight: 400;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUpFade 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.3s forwards;
+        }
+
+        .intro-sub {
+            font-family: 'Amiri', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: #a3917f;
+            margin-top: 5px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: slideUpFade 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards;
+        }
+
+        .enter-invitation-btn {
+            background: none;
+            border: 1px solid #bfa181;
+            padding: 16px 36px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #bfa181;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            outline: none;
+            overflow: hidden;
+            border-radius: 30px;
+            transition: color 0.4s ease;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: slideUpFade 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.7s forwards;
+        }
+
+        .enter-invitation-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #bfa181;
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .enter-invitation-btn:hover::before { transform: scaleX(1); transform-origin: left; }
+        .enter-invitation-btn:hover { color: #ffffff; }
+
+        /* -----------------------------------------
+           2. النظام المتداخل لكروت الـ 3D Stack
+        -------------------------------------------- */
+        .main-gallery-page {
+            display: none;
+            opacity: 0;
+            height: 100vh;
+            position: relative;
+            padding: 40px 24px;
+            z-index: 2;
+        }
+
+        .stack-container {
+            position: relative;
+            width: 100%;
+            height: 74vh;
+            transform-style: preserve-3d;
+        }
+
+        .stack-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #fffdfb;
+            border: 1px solid rgba(191, 161, 129, 0.18);
+            border-radius: 36px;
+            padding: 30px 20px;
+            box-shadow: 0 40px 80px rgba(163, 145, 129, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.5s ease;
+            transform-origin: center bottom;
+            touch-action: none;
+        }
+
+        .stack-card:nth-child(1) { transform: translateY(0px) translateZ(0px) scale(1); z-index: 5; }
+        .stack-card:nth-child(2) { transform: translateY(24px) translateZ(-35px) scale(0.93); z-index: 4; opacity: 0.95; }
+        .stack-card:nth-child(3) { transform: translateY(48px) translateZ(-70px) scale(0.86); z-index: 3; opacity: 0.75; }
+        .stack-card:nth-child(4) { transform: translateY(72px) translateZ(-105px) scale(0.79); z-index: 2; opacity: 0.5; }
+        .stack-card:nth-child(5) { transform: translateY(96px) translateZ(-140px) scale(0.72); z-index: 1; opacity: 0.25; }
+
+        .stack-card.swipe-out {
+            transform: translateX(-145%) rotate(-14deg) scale(0.85) !important;
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+        /* -----------------------------------------
+           تنسيق المحتوى الداخلي للكروت
+        -------------------------------------------- */
+        .classic-modern-frame {
+            border: 1px solid rgba(191, 161, 129, 0.35);
+            border-radius: 24px;
+            padding: 25px 15px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .medical-badge {
+            background: rgba(191, 161, 129, 0.1);
+            color: #bfa181;
+            font-size: 0.75rem;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .editorial-prose-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #333333;
+        }
+
+        .editorial-main-name {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #111111;
+            margin: 15px 0;
+            white-space: nowrap;
+            background: linear-gradient(45deg, #111111, #bfa181);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .editorial-date-footer {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #a3917f;
+            margin-top: 20px;
+            border-top: 1px solid #f2ede6;
+            padding-top: 12px;
+            width: 60%;
+        }
+
+        .minimal-details-stack {
+            width: 100%;
+            text-align: center;
+        }
+
+        .classic-detail-item {
+            margin-bottom: 15px;
+        }
+        .classic-detail-item:last-child { margin-bottom: 0; }
+
+        .classic-detail-item .item-icon {
+            width: 22px;
+            height: 22px;
+            fill: #bfa181;
+            margin: 0 auto 6px auto;
+        }
+
+        .classic-detail-item strong {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #111111;
+            display: block;
+        }
+
+        .classic-detail-item span {
+            font-family: 'Amiri', serif;
+            font-size: 0.95rem;
+            color: #555555;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .classic-line-divider {
+            width: 50px;
+            height: 1px;
+            background: #f2ede6;
+            margin: 12px auto;
+        }
+
+        .modern-action-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #111111;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+        }
+        .modern-action-pill:active { transform: scale(0.96); }
+        .modern-action-pill svg { width: 14px; height: 14px; fill: #ffffff; }
+
+        /* مشغل الموسيقى المودرن */
+        .audio-modern-card {
+            background: #ffffff;
+            border: 1px solid rgba(191, 161, 129, 0.25);
+            border-radius: 28px;
+            padding: 40px 24px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .player-track-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .player-track-info h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .player-track-info p {
+            font-size: 0.75rem;
+            color: #a3917f;
+            margin-top: 6px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .player-play-btn {
+            width: 76px;
+            height: 76px;
+            background: #111111; 
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            outline: none;
+        }
+        .player-play-btn:hover {
+            transform: scale(1.05);
+            background: #bfa181;
+        }
+        .player-play-btn svg { width: 22px; height: 22px; fill: #ffffff; }
+
+        .audio-status-text {
+            font-size: 0.85rem;
+            color: #666666;
+            margin-top: 20px;
+        }
+
+        .modern-audio-waves {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+            margin-top: 30px;
+        }
+
+        .wave-bar-line {
+            width: 3px;
+            height: 25%;
+            background: #e3ded7;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .modern-audio-waves.active-playing .wave-bar-line {
+            background: #bfa181; 
+            animation: streamPulse 0.5s ease-in-out infinite alternate;
+        }
+        .modern-audio-waves.active-playing .wave-bar-line:nth-child(even) { animation-delay: 0.1s; }
+        .modern-audio-waves.active-playing .wave-bar-line:nth-child(3n) { animation-delay: 0.22s; }
+        .modern-audio-waves.active-playing .wave-bar-line:nth-child(4n) { animation-delay: 0.05s; }
+
+        /* كرت البورتريه الشخصي */
+        .architectural-portrait-frame {
+            width: 220px;
+            height: 290px;
+            border: 1px solid #111111;
+            padding: 8px;
+            background: #fffdfb;
+            box-shadow: 0 30px 60px rgba(143, 128, 114, 0.2); 
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .architectural-portrait-frame::before {
+            content: '';
+            position: absolute;
+            top: -6px; left: -6px; right: -6px; bottom: -6px;
+            border: 1px solid #bfa181;
+            border-radius: 20px;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .architectural-portrait-frame .inner-wrap {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f7f4f0;
+        }
+
+        .architectural-portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portrait-poetic-caption {
+            font-family: 'Amiri', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #a3917f;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        /* كرت الختام التكنولوجي الطبي */
+        .tech-graduation-canvas {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5px;
+        }
+
+        .tech-header-zone {
+            text-align: center;
+            width: 100%;
+        }
+
+        .tech-header-zone h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #111111;
+        }
+        
+        .tech-header-zone p {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            color: #bfa181;
+            margin-top: 2px;
+        }
+
+        .interactive-svg-container {
+            width: 100%;
+            height: 180px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-mesh-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 12px 24px rgba(191, 161, 129, 0.15));
+        }
+
+        .wasit-node-pulse { animation: nodeGlow 2s ease-in-out infinite alternate; }
+        .data-stream-line { stroke-dasharray: 8; animation: streamFlux 4s linear infinite; }
+
+        .closing-quote-string-v2 {
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #333333;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        /* زر السهم العائم السفلي */
+        .next-card-circle-btn {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111111;
+            color: #ffffff;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .next-card-circle-btn:hover { transform: translateX(-50%) scale(1.05); background: #bfa181; }
+        .next-card-circle-btn svg { width: 22px; height: 22px; fill: #ffffff; }
+
+        @keyframes slideUpFade { to { opacity: 1; transform: translateY(0); } }
+        @keyframes streamPulse { from { height: 20%; } to { height: 100%; } }
+        @keyframes nodeGlow {
+            0% { r: 5; fill: #bfa181; opacity: 0.6; }
+            100% { r: 9; fill: #111111; opacity: 1; }
+        }
+        @keyframes streamFlux { to { stroke-dashoffset: -40; } }
+    </style>
+</head>
+<body>
+
+    <div class="app-viewport">
+        <div class="bg-pattern"></div>
+
+        <!-- 1. الواجهة الأولى العصرية -->
+        <section class="intro-screen" id="introLayer">
+            <!-- أيقونة سماعة طبيب مدمجة بخطوط ذهبية راقية -->
+            <svg class="steth-icon-intro" viewBox="0 0 24 24">
+                <path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 2 4.08V17a3 3 0 0 0 3 3h1a3 3 0 0 0 3-3v-2.92a5 5 0 0 0 2-4.08V7a5 5 0 0 0-5-5zm3 8a3 3 0 0 1-6 0V7a3 3 0 0 1 6 0zm-3 8a1 1 0 0 1-1-1v-1h2v1a1 1 0 0 1-1 1z"/>
+            </svg>
+            <h1 class="intro-cursive-name">Maryam</h1>
+            <p class="intro-sub">Graduation 2027</p>
+            <button class="enter-invitation-btn" onclick="transitionToInvitation()">ENTER INVITATION</button>
+        </section>
+
+        <!-- 2. كروت العرض المتداخلة -->
+        <main class="main-gallery-page" id="galleryLayer">
+            <div class="stack-container" id="stackContainer">
+                
+                <!-- كرت الدعوة الرئيسي -->
+                <div class="stack-card">
+                    <div class="classic-modern-frame">
+                        <div class="medical-badge">MEDICAL GRADUATION</div>
+                        <p class="editorial-prose-text">
+                            ولأن الأفراح لا تكتمل إلا بنبض قلوبِ من نحب،<br>
+                            يسعدني ويشرفني دعوتكم لحضور<br>
+                            حفل تخرج الدكتورة
+                        </p>
+                        <h2 class="editorial-main-name">مريم عدنان</h2>
+                        <p class="editorial-prose-text" style="font-size: 1.1rem; color: #a3917f; font-style: italic;">سائلين المولى عز وجل لكم التوفيق</p>
+                        <div class="editorial-date-footer">Class of 2027</div>
+                    </div>
+                </div>
+
+                <!-- كرت تفاصيل المراسيم -->
+                <div class="stack-card">
+                    <div class="classic-modern-frame">
+                        <div class="minimal-details-stack">
+                            <div class="classic-detail-item">
+                                <div class="item-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                                </div>
+                                <strong>مَراسِم القَسَم الطبي</strong>
+                                <span>الخميس، عام 2027 م</span>
+                            </div>
+                            
+                            <div class="classic-line-divider"></div>
+
+                            <div class="classic-detail-item">
+                                <div class="item-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.48 12.18l6.52 3.56 6.52-3.56v3.31l-6.52 3.56-6.52-3.56v-3.31z"/></svg>
+                                </div>
+                                <strong>الصرح الأكاديمي</strong>
+                                <span>جامعة بغداد / كلية الطب</span>
+                            </div>
+
+                            <div class="classic-line-divider"></div>
+
+                            <div class="classic-detail-item">
+                                <div class="item-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm.01 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-.5-13h1v6l5.25 3.15-.75 1.23L11.5 14V7z"/></svg>
+                                </div>
+                                <strong>التوقيت والمكان</strong>
+                                <span>الساعة 11:00 صباحاً في المدرج الرئيسي</span>
+                            </div>
+                        </div>
+                        <a class="modern-action-pill" onclick="navigateToMap(event)">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm4 8h-3v3h-2v-3H8V8h3V5h2v3h3v2z"/></svg>
+                            موقع الكلية على الخريطة
+                        </a>
+                    </div>
+                </div>
+
+                <!-- كرت المشغل الموسيقي المحسن -->
+                <div class="stack-card">
+                    <div class="audio-modern-card">
+                        <div class="player-track-info">
+                            <h4>النهايات السعيدة</h4>
+                            <p>SULTAN AL MURSHED</p>
+                        </div>
+                        
+                        <button class="player-play-btn" onclick="manageModernAudio()" id="playAudioBtn">
+                            <svg id="playIconSvg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        
+                        <span class="audio-status-text" id="audioLabelString">انقري لتشغيل نغمة الحفل</span>
+                        
+                        <div class="modern-audio-waves" id="wavesGraphic">
+                            <div class="wave-bar-line" style="height: 40%"></div>
+                            <div class="wave-bar-line" style="height: 75%"></div>
+                            <div class="wave-bar-line" style="height: 50%"></div>
+                            <div class="wave-bar-line" style="height: 95%"></div>
+                            <div class="wave-bar-line" style="height: 60%"></div>
+                            <div class="wave-bar-line" style="height: 85%"></div>
+                            <div class="wave-bar-line" style="height: 35%"></div>
+                            <div class="wave-bar-line" style="height: 65%"></div>
+                        </div>
+                    </div>
+                    <audio id="classicAudioElement" loop src="oudo/nFvElOX4JjQ.m4a"></audio>
+                </div>
+
+                <!-- كرت الصورة الشخصية -->
+                <div class="stack-card">
+                    <div class="architectural-portrait-frame">
+                        <div class="inner-wrap">
+                            <img src="5307697147220270462.jpg" alt="Dr. Maryam Portrait">
+                        </div>
+                    </div>
+                    <span class="portrait-poetic-caption">"رداءٌ أبيض، وعهدٌ صُدِّق بالوصول.."</span>
+                </div>
+
+                <!-- كرت الختام التفاعلي -->
+                <div class="stack-card" style="border: 1px solid rgba(191, 161, 129, 0.35);">
+                    <div class="tech-graduation-canvas">
+                        <div class="tech-header-zone">
+                            <h3>الدكتورة مريم عدنان</h3>
+                            <p>خريجة كلية الطب 2027</p>
+                        </div>
+
+                        <div class="interactive-svg-container">
+                            <svg class="map-mesh-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M60 50 L95 45 L130 65 L145 95 L125 145 L110 160 L85 140 L50 115 L45 80 Z" fill="#bfa181" fill-opacity="0.08" stroke="#bfa181" stroke-width="1" stroke-dasharray="3 3"/>
+                                <path class="data-stream-line" d="M100 145 C80 120, 110 95, 118 85" stroke="#bfa181" stroke-width="1.5"/>
+                                <path class="data-stream-line" d="M100 145 C120 130, 105 105, 118 85" stroke="#111111" stroke-width="1" opacity="0.5"/>
+                                <g transform="translate(82, 135) scale(0.6)">
+                                    <polygon points="30,5 60,15 30,25 0,15" fill="#111111"/>
+                                    <polygon points="10,19 10,28 30,35 50,28 50,19 30,26" fill="#bfa181"/>
+                                    <path d="M50 19 L55 32" stroke="#bfa181" stroke-width="2"/>
+                                </g>
+                                <circle class="wasit-node-pulse" cx="118" cy="85" r="6"/>
+                                <circle cx="118" cy="85" r="2" fill="#fffdfb"/>
+                                <text x="128" y="89" fill="#111111" font-family="Cairo" font-size="8" font-weight="bold">Baghdad</text>
+                            </svg>
+                        </div>
+
+                        <p class="closing-quote-string-v2">
+                            "للمساعي المُتوجة بالوصول، وللأماني العظيمة التي أصبحت واقعاً.. هُنا تبدأ الرحلة الإنسانية."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="next-card-circle-btn" id="nextCardBtn" onclick="rotateStackCard()">
+                <svg id="arrowIcon" viewBox="0 0 24 24"><path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42L16.86 11H5v2z"/></svg>
+            </button>
+        </main>
+    </div>
+
+    <script>
+        function transitionToInvitation() {
+            const intro = document.getElementById('introLayer');
+            const gallery = document.getElementById('galleryLayer');
+            intro.style.opacity = '0';
+            intro.style.transform = 'translateY(-100vh) scale(0.95)';
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                gallery.style.display = 'block';
+                setTimeout(() => {
+                    gallery.style.opacity = '1';
+                    setupSwipeGestures();
+                }, 50);
+            }, 800);
+        }
+
+        let currentCardIndex = 0;
+        function rotateStackCard() {
+            const cards = document.querySelectorAll('.stack-card');
+            const totalCards = cards.length;
+            const arrowSvg = document.getElementById('arrowIcon');
+
+            if (currentCardIndex < totalCards - 1) {
+                cards[currentCardIndex].classList.add('swipe-out');
+                currentCardIndex++;
+                
+                for (let i = currentCardIndex; i < totalCards; i++) {
+                    const depth = i - currentCardIndex;
+                    const translateY = depth * 24;
+                    const scale = 1 - (depth * 0.07);
+                    const opacity = 1 - (depth * 0.20);
+                    
+                    cards[i].style.transform = `translateY(${translateY}px) translateZ(-${depth * 20}px) scale(${scale})`;
+                    cards[i].style.opacity = opacity;
+                    cards[i].style.zIndex = totalCards - depth;
+                }
+
+                if (currentCardIndex === totalCards - 1) {
+                    arrowSvg.setAttribute('viewBox', '0 0 24 24');
+                    arrowSvg.innerHTML = '<path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>';
+                }
+            } else {
+                currentCardIndex = 0;
+                arrowSvg.setAttribute('viewBox', '0 0 24 24');
+                arrowSvg.innerHTML = '<path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42L16.86 11H5v2z"/>';
+                
+                cards.forEach((card, index) => {
+                    card.classList.remove('swipe-out');
+                    const translateY = index * 24;
+                    const scale = 1 - (index * 0.07);
+                    const opacity = 1 - (index * 0.20);
+                    
+                    card.style.transform = `translateY(${translateY}px) translateZ(-${index * 20}px) scale(${scale})`;
+                    card.style.opacity = opacity;
+                    card.style.zIndex = totalCards - index;
+                });
+            }
+        }
+
+        function setupSwipeGestures() {
+            const cards = document.querySelectorAll('.stack-card');
+            cards.forEach(card => {
+                let startX = 0;
+                card.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+                card.addEventListener('touchend', (e) => {
+                    let endX = e.changedTouches[0].clientX;
+                    if (startX - endX > 60) {
+                        const activeCard = document.querySelectorAll('.stack-card:not(.swipe-out)')[0];
+                        if (card === activeCard) rotateStackCard();
+                    }
+                }, { passive: true });
+            });
+        }
+
+        function manageModernAudio() {
+            const audio = document.getElementById('classicAudioElement');
+            const graphic = document.getElementById('wavesGraphic');
+            const label = document.getElementById('audioLabelString');
+            const btnSvg = document.getElementById('playAudioBtn');
+
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Audio flow triggered"));
+                graphic.classList.add('active-playing');
+                label.innerHTML = "جاري تشغيل اللحن الجميل... 🎵";
+                btnSvg.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+            } else {
+                audio.pause();
+                graphic.classList.remove('active-playing');
+                label.innerHTML = "انقري لتشغيل نغمة الحفل";
+                btnSvg.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+            }
+        }
+
+        function navigateToMap(event) {
+            event.preventDefault();
+            // الانتقال المباشر لإحداثيات كلية الطب - جامعة بغداد
+            window.open('https://maps.google.com/?q=College+of+Medicine,+University+of+Baghdad', '_blank');
+        }
+    </script>
+</body>
+</html>
